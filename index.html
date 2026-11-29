@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mahmoud AI</title>
+<meta name="description" content="كل تطبيقات د. السيد في صفحة واحدة">
+<meta name="theme-color" content="#0f766e">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;background:#f1f5f4;color:#12312e;padding-bottom:30px}
+#gear{position:absolute;top:14px;left:14px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;opacity:.35;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}header{position:relative;background:linear-gradient(135deg,#0f766e,#0e9f8e 60%,#34d399);color:#fff;padding:34px 18px 54px;text-align:center;border-radius:0 0 32px 32px}
+header .logo{font-size:44px;line-height:1}
+h1{margin:8px 0 4px;font-size:25px}
+header p{margin:0;opacity:.9;font-size:14px}
+.search{margin:-26px 16px 8px;position:relative}
+.search input{width:100%;padding:14px 18px;border:0;border-radius:16px;font:inherit;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.12);outline:none}
+h2{font-size:17px;margin:22px 18px 10px;color:#0f766e}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 14px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(5,1fr);max-width:900px;margin:auto}h2{max-width:900px;margin-inline:auto;padding:0 18px}}
+a.app{background:#fff;border-radius:20px;padding:14px 6px 12px;text-align:center;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;gap:7px;transition:transform .15s}
+a.app:active{transform:scale(.95)}
+.ic{width:62px;height:62px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden;color:#fff}
+.ic img{width:100%;height:100%;object-fit:cover}
+.name{font-size:13px;font-weight:700;line-height:1.3}
+.desc{font-size:11px;color:#5f7773;line-height:1.35;padding:0 4px}
+footer{text-align:center;color:#7c908c;font-size:12px;margin-top:26px}
+#vids{margin:28px 14px 0;padding:18px 16px 20px;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#ecfdf5 100%);box-shadow:0 4px 18px rgba(15,118,110,.10);text-align:center}
+#vids h2{margin:0 0 14px;font-size:20px;color:#0f766e}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}a.vcard{display:block;background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;color:#1f2937;box-shadow:0 3px 10px rgba(0,0,0,.12)}a.vcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#ddd}a.vcard span{display:block;padding:8px 10px;font-size:13px;font-weight:700;line-height:1.4;text-align:center}a.vcard:active{transform:scale(.97)}
+a.adventure-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:16px;background:linear-gradient(135deg,#0f766e,#059669);color:#fff;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 5px 14px rgba(15,118,110,.22);transition:transform .15s,box-shadow .15s}
+a.adventure-link:active{transform:scale(.97);box-shadow:0 2px 8px rgba(15,118,110,.2)}
+a.adventure-link svg{width:21px;height:21px;flex:none}
+#gate{position:fixed;inset:0;background:#0f766e;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff}#gate input{padding:13px;border-radius:14px;border:0;font:inherit;font-size:16px;text-align:center}#gate button{padding:12px 30px;border:0;border-radius:14px;font:inherit;background:#fff;color:#0f766e;font-weight:700}
+#sp{position:fixed;inset:0;height:100dvh;background:#f1f5f4;z-index:20;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:20px 16px 40px;display:none}
+#sp h3{margin:0 0 14px;color:#0f766e}#sp .x{position:absolute;top:14px;left:14px;border:0;background:#dfe9e7;border-radius:50%;width:36px;height:36px;font-size:18px}
+.pin{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:70px}.pin input{width:180px;padding:14px;border-radius:14px;border:1px solid #cfdad7;font-size:24px;text-align:center;letter-spacing:8px}
+.pin button{padding:12px 34px;border:0;border-radius:14px;background:#0f766e;color:#fff;font:inherit;font-weight:700}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kp div{background:#fff;border-radius:16px;padding:14px 6px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.07)}.kp b{display:block;font-size:26px;color:#0f766e}.kp span{font-size:12px;color:#5f7773}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.bar .n{width:42%;flex:none}.bar .f{height:12px;border-radius:6px;background:linear-gradient(90deg,#0f766e,#34d399)}.bar .c{font-weight:700}
+.s{font-size:15px;margin:20px 2px 8px;color:#0f766e}.card{background:#fff;border-radius:16px;padding:12px 12px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.ch{display:flex;gap:6px;align-items:flex-end}.col{flex:1;text-align:center}.nums b{display:block;font-size:17px;color:#0f766e}.nums small,.lb small{display:block;font-size:10px;color:#7c908c}
+.bars{height:110px;display:flex;gap:3px;align-items:flex-end;justify-content:center;margin:4px 0;border-bottom:1px solid #e3ecea}.bars i{width:40%;border-radius:5px 5px 0 0;display:block}
+.b1{background:#0f766e}.b2{background:#7dd3c0}.lb{font-size:12px;font-weight:700}.col.td .lb{color:#0f766e}
+.lg{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:11px;color:#5f7773}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle}
+.tb{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.tb th{font-size:11px;padding:4px 0;color:#5f7773}.tb th small{display:block;font-size:9px;font-weight:400}.tb td{text-align:center;padding:3px 1px}.tb .an{text-align:right;font-weight:700;width:38%;font-size:11px;padding-inline:6px;line-height:1.3}.cell{display:block;border-radius:8px;padding:6px 0;margin:0 1px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px;direction:ltr}
+@media(min-width:600px){.fg{max-width:900px;margin:auto}}
+a.app.feat{direction:rtl;color:#fff;padding:20px 10px 16px;gap:9px;border-radius:24px;min-height:210px;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+a.app.feat .ic{width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.22)!important}
+a.app.feat .ic svg{width:46px;height:46px}
+a.app.feat .name{font-size:18px}
+a.app.feat .desc{color:rgba(255,255,255,.92);font-size:12.5px}
+a.app.feat .go{color:#0f766e;margin-top:4px;background:#fff;border-radius:999px;padding:6px 20px;font-size:13px;font-weight:700}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><button id="gear" aria-label="settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.400 15a1.700 1.700 0 0 0 .3 1.800l.1.100a2 2 0 1 1-2.800 2.800l-.1-.1a1.700 1.700 0 0 0-1.800-.3 1.700 1.700 0 0 0-1 1.500V21a2 2 0 1 1-4 0v-.1a1.700 1.700 0 0 0-1.100-1.500 1.700 1.700 0 0 0-1.800.3l-.1.1a2 2 0 1 1-2.800-2.800l.1-.1a1.700 1.700 0 0 0 .3-1.800 1.700 1.700 0 0 0-1.500-1H3a2 2 0 1 1 0-4h.1a1.700 1.700 0 0 0 1.500-1.100 1.700 1.700 0 0 0-.3-1.800l-.1-.1a2 2 0 1 1 2.800-2.800l.1.100a1.700 1.700 0 0 0 1.800.3H9a1.700 1.700 0 0 0 1-1.500V3a2 2 0 1 1 4 0v.1a1.700 1.700 0 0 0 1 1.500 1.700 1.700 0 0 0 1.800-.3l.1-.1a2 2 0 1 1 2.800 2.800l-.1.100a1.700 1.700 0 0 0-.3 1.800V9a1.700 1.700 0 0 0 1.500 1H21a2 2 0 1 1 0 4h-.1a1.700 1.700 0 0 0-1.500 1z"/></svg></button><div class="logo"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h1>Mahmoud AI</h1><p>تطبيقاتي كلها في مكان واحد، اضغط على الأيقونة وافتح</p></header>
+<div class="search"><input id="q" type="search" placeholder="ابحث عن تطبيق..."></div>
+<main id="main"></main>
+<section id="vids"><h2>مغامرات محمود</h2><div class="vgrid"><a class="vcard" href="https://www.youtube.com/watch?v=UgXIsbiaeGI" target="_blank" rel="noopener noreferrer"><img src="/vc/titanic.jpg" alt="" loading="lazy"><span>تيتانيك 2 🚢</span></a><a class="vcard" href="https://www.youtube.com/watch?v=m-ROnDNgKPY" target="_blank" rel="noopener noreferrer"><img src="/vc/elephant.jpg" alt="" loading="lazy"><span>إبرهة الحبشي وقصة الفيل</span></a><a class="vcard" href="https://www.youtube.com/watch?v=KZWDn4okC6s" target="_blank" rel="noopener noreferrer"><img src="/vc/dino.jpg" alt="" loading="lazy"><span>محمود في عالم الديناصورات (Jurassic World)</span></a><a class="vcard" href="https://www.youtube.com/watch?v=FXy8ARGy5ow" target="_blank" rel="noopener noreferrer"><img src="/vc/plane.jpg" alt="" loading="lazy"><span>إنقاذ الطائرة ✈️</span></a></div><a class="adventure-link" href="https://www.youtube.com/channel/UC-8-ZfnfZpJ8nbtqO2X1anQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg><span>شاهد مغامرات محمود على يوتيوب</span></a></section>
+<div id="sp"></div>
+<footer>لإضافة تطبيق جديد: أضف سطر في قائمة APPS داخل الصفحة</footer>
+<script>
+/* لإضافة تطبيق: أضف سطر جديد هنا. cat = القسم، icon = إيموجي، img = مسار أيقونة (اختياري) */
+const ICONS={"times": "<path d=\"M6 6l12 12M18 6L6 18\"/><circle cx=\"12\" cy=\"12\" r=\"9\"/>", "rocket": "<circle cx=\"12\" cy=\"11.5\" r=\"5.2\"/><path d=\"M4.2 15.4c3.4 2.1 12.2 1.4 15.6-1.1\"/><path d=\"M19.8 12.2c-3.4-2.1-12.2-1.4-15.6 1.1\"/>",  "trophy": "<path d=\"M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M10 17h4\"/>", "school": "<path d=\"M2 9l10-5 10 5-10 5L2 9zM6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500M22 9v6\"/>", "piggy": "<path d=\"M5 11a7 6 0 0 1 13-2l3 1v3l-2 1-1 4h-3v-2h-5v2H7l-1-4a5 5 0 0 1-1-3z\"/><circle cx=\"15.500\" cy=\"10.500\" r=\".6\"/><path d=\"M10 6h4\"/>", "book": "<path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13M9 7h6\"/>", "headphones": "<path d=\"M4 15v-3a8 8 0 0 1 16 0v3\"/><rect x=\"3\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.500\"/><rect x=\"17\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.500\"/>", "moon": "<path d=\"M20 14.500A8 8 0 1 1 9.500 4 6.500 6.500 0 0 0 20 14.500z\"/>", "star": "<path d=\"M12 3l2.600 5.600 6.100.7-4.500 4.200 1.200 6L12 16.500 6.600 19.500l1.200-6L3.300 9.300l6.100-.7L12 3z\"/>", "shield": "<path d=\"M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6l8-3zM8.500 12l2.500 2.500L16 9.500\"/>", "tooth": "<path d=\"M7 3c-2 0-3.500 1.500-3.500 4 0 3 1.500 4 1.500 7s.8 6 2 6 1.200-4 2.500-4 1.200 4 2.500 4 2-3 2-6 1.500-4 1.500-7c0-2.500-1.500-4-3.500-4-1.500 0-2 .8-3 .8S8.500 3 7 3z\" transform=\"translate(1.500 0)\"/>", "smile": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 14c1 1.500 2.300 2.200 4 2.200s3-.7 4-2.200M9 9.500h.01M15 9.500h.01\"/>", "edit": "<path d=\"M4 20h4L19 9l-4-4L4 16v4zM13.500 6.500l4 4\"/>", "palette": "<path d=\"M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2s0-2.500 1.500-2.500H17a4 4 0 0 0 4-4C21 7 17 3 12 3z\"/><path d=\"M7.500 11h.01M10 7.500h.01M14.500 7.500h.01\"/>", "cart": "<path d=\"M3 4h2l2.500 11h10L20 7H6.500\"/><circle cx=\"9\" cy=\"19\" r=\"1.300\"/><circle cx=\"17\" cy=\"19\" r=\"1.300\"/>", "books": "<path d=\"M4 4h4v16H4zM10 4h4v16h-4zM16.500 5l3.500-1 3 15-3.500 1z\" transform=\"translate(-1 0)\"/>", "pen": "<path d=\"M12 20l-1-4 8-12 3 2-8 12-2 2zM11 16L5 14M3 21l4-4\"/>", "store": "<path d=\"M4 9l1.500-5h13L20 9M4 9v11h16V9M4 9c0 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0 1 2 4 2 4 0M10 20v-5h4v5\"/>", "home": "<path d=\"M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6\"/>", "video": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M10 9.500v5l4.500-2.500-4.500-2.500z\"/>"};
+const APPS=[
+{cat:"تطبيقات الأطفال (محمود)",name:"جدول الضرب مع محمود",desc:"كروت صوتية للمعادلات بالعامية",url:"https://mahmoud-times-table.vercel.app",icon:"times",c:"#f59e0b"},
+{cat:"تطبيقات الأطفال (محمود)",name:"رحلة الكواكب",desc:"لعبة جدول الضرب على الكواكب",url:"https://mahmoud-planet-journey.vercel.app",icon:"rocket",c:"#0ea5e9"},
+{cat:"تطبيقات الأطفال (محمود)",name:"بطل المستقبل",desc:"مسابقات تعليمية للابتدائي",url:"https://kids-quiz-umber.vercel.app",icon:"school",c:"#8b5cf6"},
+{cat:"القرآن والإسلاميات",name:"مُسَمِّع",desc:"رفيق حفظ القرآن الذكي",url:"https://musamme-quran.vercel.app",icon:"book",c:"#0f766e"},
+{cat:"القرآن والإسلاميات",name:"المصحف الصوتي الميسر",desc:"القرآن بالأوامر الصوتية",url:"https://quran-voice-nine.vercel.app",icon:"headphones",c:"#059669"},
+{cat:"القرآن والإسلاميات",name:"بستان الأذكار",desc:"أذكار وصلاة وعقيدتي",url:"https://bustan-alazkar.vercel.app",icon:"moon",c:"#16a34a"},
+{cat:"القرآن والإسلاميات",name:"مسابقات إسلامية",desc:"قرآن وسيرة وفقه",url:"https://new-quiz-quran-one.vercel.app",icon:"star",c:"#0d9488"},
+{cat:"طب الأسنان",name:"مكافحة العدوى",desc:"طب الأسنان",url:"https://dental-infection-control-xi.vercel.app",icon:"shield",c:"#0284c7"},
+{cat:"طب الأسنان",name:"دليل أمراض الفم والأسنان",desc:"دليل للتمريض",url:"https://dental-nursing-guide-tau.vercel.app",icon:"tooth",c:"#0ea5e9"},
+{cat:"طب الأسنان",name:"MedicalPro",desc:"اختبارات طب الأسنان",url:"https://dental-quiz-appnew.vercel.app",icon:"edit",c:"#4f46e5"},
+{cat:"طب الأسنان",name:"Dental Market",desc:"سوق أجهزة الأسنان المستعملة",url:"https://dental-old-store.vercel.app",icon:"cart",c:"#0891b2"},
+{cat:"أخرى",name:"خُلاصة الكتب",desc:"ملخصات ذكية بالذكاء الاصطناعي",url:"https://book-briefing.vercel.app",icon:"books",c:"#b45309"},
+{cat:"أخرى",name:"روائع الشعر العربي",desc:"تحدي الذكاء الاصطناعي",url:"https://arabic-poetry-quiz.vercel.app",icon:"pen",c:"#9333ea"},
+{cat:"أخرى",name:"مستعمل أولاد صقر",desc:"سوق البيع والشراء",url:"https://awladsakr.vercel.app",icon:"store",c:"#dc2626"}
+];
+const svg=n=>'<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[n]+'</svg>';
+const main=document.getElementById('main');
+const cats=[...new Set(APPS.filter(a=>!['بطل المستقبل','بستان الأذكار'].includes(a.name)).map(a=>a.cat))];
+const FEAT=["بطل المستقبل","بستان الأذكار"];
+function mk(a,f){const el=document.createElement('a');el.className='app'+(f?' feat':'');el.href=a.url;el.target='_blank';el.rel='noopener';el.dataset.s=(a.name+' '+a.desc).toLowerCase();
+ const ic=document.createElement('div');ic.className='ic';ic.style.background='linear-gradient(135deg,'+a.c+','+a.c+'bb)';ic.innerHTML=svg(a.icon);el.append(ic);
+ el.insertAdjacentHTML('beforeend','<div class="name">'+a.name+'</div><div class="desc">'+a.desc+'</div>'+(f?'<div class="go">افتح</div>':''));
+ if(f)el.style.background='linear-gradient(150deg,'+a.c+','+a.c+'cc 60%,#0f766e)';return el}
+{const sec=document.createElement('section');sec.innerHTML='<h2>⭐ أفضل أعمالي</h2><div class="fg"></div>';const g=sec.querySelector('.fg');
+ for(const n of FEAT){const a=APPS.find(x=>x.name===n);if(a)g.append(mk(a,true))}main.append(sec)}
+for(const c of cats){
+ const sec=document.createElement('section');
+ sec.innerHTML='<h2>'+c+'</h2><div class="grid"></div>';
+ const g=sec.querySelector('.grid');
+ for(const a of APPS.filter(x=>x.cat===c&&!FEAT.includes(x.name))){
+  const el=document.createElement('a');el.className='app';el.href=a.url;el.target='_blank';el.rel='noopener';
+  el.dataset.s=(a.name+' '+a.desc).toLowerCase();
+  const ic=document.createElement('div');ic.className='ic';ic.style.background='linear-gradient(135deg,'+a.c+','+a.c+'bb)';ic.innerHTML=svg(a.icon);
+  el.append(ic);
+  el.insertAdjacentHTML('beforeend','<div class="name">'+a.name+'</div><div class="desc">'+a.desc+'</div>');
+  g.append(el);
+ }
+ main.append(sec);
+}
+document.getElementById('q').addEventListener('input',e=>{
+ const v=e.target.value.trim().toLowerCase();
+ document.querySelectorAll('a.app').forEach(a=>a.classList.toggle('hide',v&&!a.dataset.s.includes(v)));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('hide',!s.querySelector('a.app:not(.hide)')));
+});
+
+/* ===== عدّاد الزيارات + الإعدادات ===== */
+const slug=u=>u.replace('https://','').split('.')[0];
+let VID=localStorage.vid;if(!VID){VID=Math.random().toString(36).slice(2,12);localStorage.vid=VID}
+const track=(t,a)=>{if(localStorage.owner==='1')return;try{navigator.sendBeacon('/api/track',new Blob([JSON.stringify({t,a:a||'x',v:VID})],{type:'application/json'}))}catch(e){}};
+track('view');
+document.querySelectorAll('a.app').forEach(a=>a.addEventListener('click',()=>track('click',slug(a.href))));
+const sp=document.getElementById('sp'),gear=document.getElementById('gear');
+let lp,lp2;
+gear.addEventListener('pointerdown',()=>{lp=setTimeout(openSp,3000);lp2=setTimeout(()=>{location.href='/owner.html'},5000)});
+['pointerup','pointerleave','pointercancel'].forEach(e=>gear.addEventListener(e,()=>{clearTimeout(lp);clearTimeout(lp2)}));
+gear.addEventListener('contextmenu',e=>e.preventDefault());
+function openSp(){sp.style.display='block';sp.innerHTML='<button class="x" id="cx">✕</button><div class="pin"><h3>الإعدادات</h3><input id="pn" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"><button id="pg">دخول</button><div id="pe" style="color:#dc2626;font-size:13px"></div></div>';
+ document.getElementById('cx').onclick=()=>sp.style.display='none';
+ const go=async()=>{const pin=document.getElementById('pn').value;const r=await fetch('/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin})});if(!r.ok){document.getElementById('pe').textContent='الرقم غلط';return}localStorage.owner='1';show(await r.json())};
+ document.getElementById('pg').onclick=go;document.getElementById('pn').onkeydown=e=>{if(e.key==='Enter')go()}}
+function show(s){const names={'darb-mahmoud':'بطل جدول الضرب','kidsschool-weld':'بطل المستقبل (المدرسة)','mahmoud-piggybank':'حصالة محمود','ortho-pt':'عيادة التقويم','dental-poster-studio':'استوديو بوسترات العيادة','hany-fathallah-store':'معرض هاني حمدالله','awlad-sakr-theta':'سوق أولاد صقر','arabic-poetry-quiz':'روائع الشعر العربي','dental-quiz-appnew':'MedicalPro'};APPS.forEach(a=>names[slug(a.url)]=a.name);const AL=k=>k==='awlad-sakr-theta'?'awladsakr':k;delete names['awlad-sakr-theta'];const ALLK=Object.keys(names);
+ const D=s.daily||[],T=D[D.length-1]||{views:0,uniques:0,clicks:0,apps:{}};
+ const wd=d=>new Date(d+'T12:00:00Z').toLocaleDateString('ar-EG',{weekday:'short',timeZone:'UTC'}),dm=d=>+d.slice(8)+'/'+ +d.slice(5,7);
+ const mxv=Math.max(1,...D.map(x=>x.views));
+ const chart='<div class="ch">'+D.map((x,i)=>'<div class="col'+(i==D.length-1?' td':'')+'"><div class="nums"><b>'+x.views+'</b><small>'+x.uniques+' زائر</small></div><div class="bars"><i class="b1" style="height:'+(x.views?Math.max(6,x.views/mxv*100):2)+'%"></i><i class="b2" style="height:'+(x.uniques?Math.max(6,x.uniques/mxv*100):2)+'%"></i></div><div class="lb">'+(i==D.length-1?'اليوم':wd(x.d))+'<small>'+dm(x.d)+'</small></div></div>').join('')+'</div><div class="lg"><span><i class="b1"></i> زيارات</span><span><i class="b2"></i> زوّار مختلفين</span></div>';
+ const mg=o=>{const r={};ALLK.forEach(k=>r[k]=0);Object.entries(o||{}).forEach(([k,v])=>{k=AL(k);r[k]=(r[k]||0)+v});return r};const tA=Object.entries(mg(T.visits)).sort((a,b)=>b[1]-a[1]),mt=Math.max(1,tA.length?tA[0][1]:1);
+ const todayApps=tA.map(([k,v])=>'<div class="bar"><div class="n">'+(names[k]||k)+'</div><div class="f" style="width:'+(v?Math.max(4,v/mt*45):0)+'%"></div><div class="c">'+v+'</div></div>').join('');
+ const DM=D.map(x=>mg(x.visits));const tot={};ALLK.forEach(k=>tot[k]=0);DM.forEach(x=>Object.entries(x).forEach(([k,v])=>tot[k]=(tot[k]||0)+v));
+ const rows=Object.entries(tot).sort((a,b)=>b[1]-a[1]),mc=Math.max(1,...DM.flatMap(x=>Object.values(x)));
+ const tbl='<table class="tb"><tr><th></th>'+D.map((x,i)=>'<th>'+(i==D.length-1?'اليوم':wd(x.d))+'<small>'+dm(x.d)+'</small></th>').join('')+'<th>الكل</th></tr>'+rows.map(([k,v])=>'<tr><td class="an">'+(names[k]||k)+'</td>'+D.map((x,i)=>{const c=DM[i][k]||0;return '<td><span class="cell" style="background:rgba(15,118,110,'+(c?(.15+.75*c/mc).toFixed(2):0)+');color:'+(c&&c/mc>.5?'#fff':'#12312e')+'">'+(c||'·')+'</span></td>'}).join('')+'<td><b>'+v+'</b></td></tr>').join('')+'</table>';
+ sp.innerHTML='<button class="x" id="cx">✕</button><h3>إحصائيات Mahmoud AI</h3>'+
+ '<h2 class="s">النهارده</h2><div class="kp"><div><b>'+T.views+'</b><span>زيارات الصفحة</span></div><div><b>'+T.uniques+'</b><span>زوّار مختلفين</span></div><div><b>'+Object.values(T.visits||{}).reduce((a,b)=>a+b,0)+'</b><span>زيارات التطبيقات</span></div></div>'+
+ '<h2 class="s">زيارات صفحة التطبيقات (آخر 5 أيام)</h2><div class="card">'+chart+'</div>'+
+ '<h2 class="s">زيارات التطبيقات النهارده</h2><div class="card">'+todayApps+'</div>'+
+ '<h2 class="s">زيارات كل تطبيق (آخر 5 أيام)</h2><div class="card" style="padding:8px 4px">'+tbl+'</div>'+
+ '<h2 class="s">الإجمالي من البداية</h2><div class="kp"><div><b>'+s.views+'</b><span>زيارات</span></div><div><b>'+s.uniques+'</b><span>زوّار</span></div><div><b>'+s.clicks+'</b><span>فتح تطبيقات</span></div></div>'+
+ '<p style="font-size:12px;color:#5f7773;margin-top:18px;line-height:1.7">زيارة التطبيق = فتح التطبيق بأي طريقة (من الصفحة أو بالرابط). العدّاد بيشتغل في كل تطبيق بعد ما يتضاف له. زياراتك إنت على تليفونك ممكن تتحسب جوه التطبيقات.</p>';
+ document.getElementById('cx').onclick=()=>sp.style.display='none'}
+</script>
+</body></html>

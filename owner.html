@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>تثبيت Mahmoud AI</title>
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0f766e">
+<style>body{margin:0;font-family:Tahoma,system-ui,sans-serif;background:#0f766e;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}button,a.b{padding:14px 30px;border:0;border-radius:16px;background:#fff;color:#0f766e;font:inherit;font-weight:700;font-size:17px;text-decoration:none}p{max-width:320px;line-height:1.7;opacity:.95}</style></head>
+<body><img src="/icon-192.png" width="96" height="96" style="border-radius:22px"><h2>تثبيت Mahmoud AI</h2>
+<p id="m">اضغط الزرار ده عشان تثبّت الموقع كتطبيق على تليفونك.</p>
+<button id="i" hidden>تثبيت التطبيق</button><a class="b" href="/">افتح الصفحة</a>
+<script>
+localStorage.owner='1';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+let d;addEventListener('beforeinstallprompt',e=>{e.preventDefault();d=e;i.hidden=false});
+i.onclick=async()=>{d.prompt();await d.userChoice;i.hidden=true};
+addEventListener('appinstalled',()=>{m.textContent='اتثبّت، دوّر عليه في شاشة التليفون'});
+setTimeout(()=>{if(i.hidden)m.textContent='لو الزرار ما ظهرش: من قائمة المتصفح (⋮) اختار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".'},2500);
+</script></body></html>
