@@ -53,12 +53,14 @@ a.app.feat .name{font-size:18px}
 a.app.feat .desc{color:rgba(255,255,255,.92);font-size:12.5px}
 a.app.feat .go{color:#0f766e;margin-top:4px;background:#fff;border-radius:999px;padding:6px 20px;font-size:13px;font-weight:700}
 .hide{display:none!important}
-a.app.shot{grid-column:1/-1;padding:10px 10px 14px;gap:8px;border-radius:20px}
-a.app.shot .ph{width:100%;aspect-ratio:16/9;max-height:380px;border-radius:14px;overflow:hidden;background:#eef4f3}
+a.app.shot{grid-column:1/-1;padding:10px 10px 14px;gap:10px;border-radius:20px}
+a.app.shot .ph{width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#eef4f3}
 a.app.shot .ph img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-a.app.shot .name{font-size:14px;padding:0 6px}
-a.app.shot .desc{font-size:12px;padding:0 6px}
-a.app.shot .go{margin-top:2px;padding:7px 22px;border-radius:999px;background:linear-gradient(135deg,#0e7c86,#0e9f8e);color:#fff;font-size:13px;font-weight:700}
+a.app.shot .tx{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 6px}
+a.app.shot .name{font-size:14px}
+a.app.shot .desc{font-size:12px}
+a.app.shot .go{margin-top:6px;padding:7px 22px;border-radius:999px;background:linear-gradient(135deg,#0e7c86,#0e9f8e);color:#fff;font-size:13px;font-weight:700}
+@media(min-width:600px){a.app.shot{flex-direction:row;align-items:center;padding:12px;gap:16px}a.app.shot .ph{width:52%;flex:none}a.app.shot .tx{flex:1;align-items:flex-start;padding:0 8px}a.app.shot .name{font-size:17px}a.app.shot .desc{font-size:13px}}
 </style>
 </head>
 <body>
@@ -105,7 +107,7 @@ for(const c of cats){
  for(const a of APPS.filter(x=>x.cat===c&&!FEAT.includes(x.name))){
   const el=document.createElement('a');el.className='app';el.href=a.url;el.target='_blank';el.rel='noopener';
   el.dataset.s=(a.name+' '+a.desc).toLowerCase();
-  if(a.img){el.className='app shot';el.insertAdjacentHTML('beforeend','<div class="ph"><img src="'+a.img+'" alt="'+a.name+'" loading="lazy" decoding="async"></div><div class="name">'+a.name+'</div><div class="desc">'+a.desc+'</div><div class="go">افتح الموقع</div>');g.append(el);continue}
+  if(a.img){el.className='app shot';el.insertAdjacentHTML('beforeend','<div class="ph"><img src="'+a.img+'" alt="'+a.name+'" loading="lazy" decoding="async"></div><div class="tx"><div class="name">'+a.name+'</div><div class="desc">'+a.desc+'</div><div class="go">افتح الموقع</div></div>');g.append(el);continue}
   const ic=document.createElement('div');ic.className='ic';ic.style.background='linear-gradient(135deg,'+a.c+','+a.c+'bb)';ic.innerHTML=svg(a.icon);
   el.append(ic);
   el.insertAdjacentHTML('beforeend','<div class="name">'+a.name+'</div><div class="desc">'+a.desc+'</div>');
