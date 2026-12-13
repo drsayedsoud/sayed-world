@@ -53,6 +53,12 @@ a.app.feat .name{font-size:18px}
 a.app.feat .desc{color:rgba(255,255,255,.92);font-size:12.5px}
 a.app.feat .go{color:#0f766e;margin-top:4px;background:#fff;border-radius:999px;padding:6px 20px;font-size:13px;font-weight:700}
 .hide{display:none!important}
+a.app.shot{grid-column:1/-1;padding:10px 10px 14px;gap:8px;border-radius:20px}
+a.app.shot .ph{width:100%;aspect-ratio:4/3;max-height:320px;border-radius:14px;overflow:hidden;background:#eef4f3}
+a.app.shot .ph img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+a.app.shot .name{font-size:14px;padding:0 6px}
+a.app.shot .desc{font-size:12px;padding:0 6px}
+a.app.shot .go{margin-top:2px;padding:7px 22px;border-radius:999px;background:linear-gradient(135deg,#0e7c86,#0e9f8e);color:#fff;font-size:13px;font-weight:700}
 </style>
 </head>
 <body>
@@ -73,6 +79,7 @@ const APPS=[
 {cat:"القرآن والإسلاميات",name:"المصحف الصوتي الميسر",desc:"القرآن بالأوامر الصوتية",url:"https://quran-voice-nine.vercel.app",icon:"headphones",c:"#059669"},
 {cat:"القرآن والإسلاميات",name:"بستان الأذكار",desc:"أذكار وصلاة وعقيدتي",url:"https://bustan-alazkar.vercel.app",icon:"moon",c:"#16a34a"},
 {cat:"القرآن والإسلاميات",name:"مسابقات إسلامية",desc:"قرآن وسيرة وفقه",url:"https://new-quiz-quran-one.vercel.app",icon:"star",c:"#0d9488"},
+{cat:"طب الأسنان",name:"مركز الحكمة لطب وجراحة الفم والأسنان",desc:"موقع العيادة — الخدمات والحجز",url:"https://hikma-clinic.vercel.app",icon:"tooth",c:"#0e7c86",img:"/img/hikma-clinic.jpg"},
 {cat:"طب الأسنان",name:"مكافحة العدوى",desc:"طب الأسنان",url:"https://dental-infection-control-xi.vercel.app",icon:"shield",c:"#0284c7"},
 {cat:"طب الأسنان",name:"دليل أمراض الفم والأسنان",desc:"دليل للتمريض",url:"https://dental-nursing-guide-tau.vercel.app",icon:"tooth",c:"#0ea5e9"},
 {cat:"طب الأسنان",name:"MedicalPro",desc:"اختبارات طب الأسنان",url:"https://dental-quiz-appnew.vercel.app",icon:"edit",c:"#4f46e5"},
@@ -98,6 +105,7 @@ for(const c of cats){
  for(const a of APPS.filter(x=>x.cat===c&&!FEAT.includes(x.name))){
   const el=document.createElement('a');el.className='app';el.href=a.url;el.target='_blank';el.rel='noopener';
   el.dataset.s=(a.name+' '+a.desc).toLowerCase();
+  if(a.img){el.className='app shot';el.insertAdjacentHTML('beforeend','<div class="ph"><img src="'+a.img+'" alt="'+a.name+'" loading="lazy" decoding="async"></div><div class="name">'+a.name+'</div><div class="desc">'+a.desc+'</div><div class="go">افتح الموقع</div>');g.append(el);continue}
   const ic=document.createElement('div');ic.className='ic';ic.style.background='linear-gradient(135deg,'+a.c+','+a.c+'bb)';ic.innerHTML=svg(a.icon);
   el.append(ic);
   el.insertAdjacentHTML('beforeend','<div class="name">'+a.name+'</div><div class="desc">'+a.desc+'</div>');
